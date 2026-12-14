@@ -1,0 +1,66 @@
+{
+  "stability_repeats": {
+    "repeats": [4, 5],
+    "entries": {"bielik-awq__S11-1__flip": ["T1", "T2"], "bielik-awq__G-1__glasser": ["T1", "T2"], "llama70-16__L2__h86": ["T2"], "llama70-awq__L2__h86": ["T2"], "bielik16__L1__h86": ["T2"], "bielik-awq__L1__h86": ["T2"], "qwen27-gptq__G__glasser": ["T2"], "qwen27-gptq__L1__h86": ["T2"], "K5__3cpu": ["T2"], "K5__16cpu": ["T2"], "K6__off__G": ["T2"], "bielik-awq__S8__titan2": ["T1", "T2"], "bielik-awq__S8__titan3": ["T1", "T2"], "bielik-awq__S8__falcon2": ["T1", "T2"], "bielik-awq__S8-1__titan2": ["T1"], "qwen9-awq__S8__titan2": ["T1", "T2"], "qwen9-awq__S8__titan3": ["T1", "T2"], "qwen9-awq__S8__falcon2": ["T1", "T2"]}
+  },
+  "seed": 20261129,
+  "out_root": "results/h1_v2_campaign",
+  "venv": null,
+  "chunking": {
+    "max_cells_per_job": 1,
+    "max_job_min": 180,
+    "serial_per_node": true
+  },
+  "defaults": {
+    "cores": 8,
+    "gmu": 0.9,
+    "prefix_caching": true,
+    "repeats": 2,
+    "startup_min": 10
+  },
+  "tasks": {
+    "T1": {"workload": "results/h2_test/workloads/T1__{model}.jsonl", "max_model_len": 4096, "est_gen_min": 5, "source": "longest request 2,645 tokens"},
+    "T2": {"workload": "results/h2_test/workloads/T2__{model}.jsonl", "max_model_len": 16384, "est_gen_min": 15, "source": "longest request 12,318 tokens"},
+    "BL": {"workload": "results/h1_v2/workloads/batchllm_2000_200.jsonl", "max_model_len": 4096, "est_gen_min": 8, "source": "shared_prefix_workload.py, 512 requests"}
+  },
+  "configs": [
+    {"id": "bielik-awq__S8__titan2", "model": "bielik-11b-v3-awq", "target": "titan2-2080s", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 4.8, "est_gen_min": {"T1": 2.1, "T2": 9.9}, "repeats_by_task": {"T1": 3, "T2": 3}, "claims": ["K1-nodes", "request-table"], "try": "T-b 111534"},
+    {"id": "bielik-awq__S8__titan3", "model": "bielik-11b-v3-awq", "target": "titan3-2070s", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 3.9, "est_gen_min": {"T1": 2.4, "T2": 11.4}, "claims": ["request-table"], "try": "112241"},
+    {"id": "bielik-awq__S8__falcon2", "model": "bielik-11b-v3-awq", "target": "falcon2-2070s", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 2.8, "est_gen_min": {"T1": 2.7, "T2": 12.5}, "claims": ["request-table"], "try": "112245"},
+    {"id": "bielik-awq__S8-1__titan2", "model": "bielik-11b-v3-awq", "target": "titan2-2080s", "gpus": 1, "setup": "default", "tasks": ["T1"], "startup_min": 1.8, "est_gen_min": {"T1": 4.2}, "max_model_len": {"T1": 2816}, "claims": ["request-table"], "try": "version 1 smoke (2,816-token limit)"},
+    {"id": "bielik-awq__S11__flip", "model": "bielik-11b-v3-awq", "target": "flip-2080ti", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 2.8, "est_gen_min": {"T1": 1.3, "T2": 6.2}, "claims": ["request-table"], "try": "T-j 111550"},
+    {"id": "bielik-awq__S11-1__flip", "model": "bielik-11b-v3-awq", "target": "flip-2080ti", "gpus": 1, "setup": "ctx16k-mem095", "tasks": ["T1", "T2"], "startup_min": 2.2, "est_gen_min": {"T1": 2.2, "T2": 10.1}, "gmu": 0.95, "repeats": 3, "claims": ["K1", "request-table"], "try": "T-i2 111823"},
+    {"id": "bielik-awq__M__h32", "model": "bielik-11b-v3-awq", "target": "h32-pro6000", "gpus": 1, "setup": "ctx32k", "tasks": ["T1", "T2"], "startup_min": 4.2, "est_gen_min": {"T1": 0.9, "T2": 4.2}, "repeats": 3, "claims": ["K7", "request-table"], "try": "112243"},
+    {"id": "bielik-awq__G__glasser", "model": "bielik-11b-v3-awq", "target": "glasser-4090", "gpus": 2, "cores": 16, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 2.1, "est_gen_min": {"T1": 0.7, "T2": 3.2}, "repeats_by_task": {"T1": 3, "T2": 3}, "claims": ["K1-nodes", "K6", "K6-T1", "request-table"], "try": "112291 (TP=2, 32k, 2026-11-29); K6 anchor 111542 (4k)"},
+    {"id": "bielik-awq__G-1__glasser", "model": "bielik-11b-v3-awq", "target": "glasser-4090", "gpus": 1, "setup": "ctx32k", "tasks": ["T1", "T2"], "startup_min": 3.1, "est_gen_min": {"T1": 0.4, "T2": 2.0}, "gmu": 0.95, "repeats_by_task": {"T1": 3, "T2": 3}, "claims": ["K1", "request-table"], "try": "T-d 111540 (memory 0.9)"},
+    {"id": "bielik-awq__L1__h86", "model": "bielik-11b-v3-awq", "target": "h86-pro6000", "gpus": 1, "setup": "ctx32k", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 0.3, "T2": 4.7}, "repeats_by_task": {"T2": 3}, "claims": ["K2", "request-table"], "try": "H2 test 112100/112101 (32k)"},
+    {"id": "qwen9-awq__S8__titan2", "model": "qwen3.5-9b-awq-cyankiwi", "target": "titan2-2080s", "gpus": 2, "setup": "text-only-tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 9.2, "est_gen_min": {"T1": 1.3, "T2": 5.9}, "claims": ["request-table"], "try": "T-c 111536 (cap 8)"},
+    {"id": "qwen9-awq__S8__titan3", "model": "qwen3.5-9b-awq-cyankiwi", "target": "titan3-2070s", "gpus": 2, "setup": "text-only-tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 9.0, "est_gen_min": {"T1": 1.5, "T2": 6.7}, "claims": ["request-table"], "try": "112242"},
+    {"id": "qwen9-awq__S8__falcon2", "model": "qwen3.5-9b-awq-cyankiwi", "target": "falcon2-2070s", "gpus": 2, "setup": "text-only-tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 8.7, "est_gen_min": {"T1": 1.6, "T2": 7.3}, "claims": ["request-table"], "try": "112246"},
+    {"id": "qwen9-awq__S11__flip", "model": "qwen3.5-9b-awq-cyankiwi", "target": "flip-2080ti", "gpus": 2, "setup": "text-only-tp2-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 8.8, "est_gen_min": {"T1": 0.7, "T2": 3.4}, "claims": ["request-table"], "try": "Q-1 112081"},
+    {"id": "qwen9-awq__M__h32", "model": "qwen3.5-9b-awq-cyankiwi", "target": "h32-pro6000", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 2.9, "est_gen_min": {"T1": 0.7, "T2": 3.4}, "repeats": 3, "claims": ["K7", "request-table"], "try": "Q-2 112077"},
+    {"id": "qwen9-awq__G__glasser", "model": "qwen3.5-9b-awq-cyankiwi", "target": "glasser-4090", "gpus": 2, "cores": 16, "setup": "text-only-tp2-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 3.1, "est_gen_min": {"T1": 0.5, "T2": 2.2}, "claims": ["request-table"], "try": "112276 (2026-11-29)"},
+    {"id": "qwen9-awq__G-1__glasser", "model": "qwen3.5-9b-awq-cyankiwi", "target": "glasser-4090", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 3.2, "est_gen_min": {"T1": 0.3, "T2": 1.5}, "claims": ["request-table"], "try": "Q-3 112078"},
+    {"id": "qwen9-awq__L1__h86", "model": "qwen3.5-9b-awq-cyankiwi", "target": "h86-pro6000", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 0.4, "T2": 1.3}, "claims": ["K2-secondary", "request-table"], "try": "Q-4 112072; H2 test 112112/112113"},
+    {"id": "bielik16__G__glasser", "model": "bielik-11b-v3", "target": "glasser-4090", "gpus": 2, "cores": 16, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 4.8, "est_gen_min": {"T1": 0.9, "T2": 4.1}, "claims": ["K3-secondary", "request-table"], "try": "112244"},
+    {"id": "bielik16__L1__h86", "model": "bielik-11b-v3", "target": "h86-pro6000", "gpus": 1, "setup": "ctx32k", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 0.6, "T2": 5.5}, "repeats_by_task": {"T2": 3}, "claims": ["K2", "request-table"], "try": "H2 test 112098/112099 (32k)"},
+    {"id": "qwen9-16__G__glasser", "model": "qwen3.5-9b", "target": "glasser-4090", "gpus": 2, "cores": 16, "setup": "text-only-tp2-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 2.4, "est_gen_min": {"T1": 0.6, "T2": 2.7}, "claims": ["request-table"], "try": "Q-5 112080"},
+    {"id": "qwen9-16__G-1__glasser", "model": "qwen3.5-9b", "target": "glasser-4090", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 5.7, "est_gen_min": {"T1": 0.7, "T2": 3.3}, "claims": ["request-table"], "try": "Q-6 112079"},
+    {"id": "qwen9-16__L1__h86", "model": "qwen3.5-9b", "target": "h86-pro6000", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 0.7, "T2": 2.1}, "claims": ["K2-secondary", "request-table"], "try": "H2 test 112110/112111"},
+    {"id": "qwen27-gptq__G__glasser", "model": "qwen3.5-27b-gptq", "target": "glasser-4090", "gpus": 2, "cores": 16, "setup": "text-only-tp2-ctx32k-seqs128", "tasks": ["T1", "T2"], "startup_min": 3.4, "est_gen_min": {"T1": 1.3, "T2": 5.7}, "repeats_by_task": {"T2": 3}, "claims": ["K3", "request-table"], "try": "T-a2 111814"},
+    {"id": "qwen27-gptq__L1__h86", "model": "qwen3.5-27b-gptq", "target": "h86-pro6000", "gpus": 1, "setup": "text-only-ctx32k-seqs64", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 1.2, "T2": 3.8}, "repeats_by_task": {"T2": 3}, "claims": ["K3", "request-table"], "try": "H2 test 112114/112115"},
+    {"id": "qwen27-16__L1__h86", "model": "qwen3.5-27b", "target": "h86-pro6000", "gpus": 1, "setup": "text-only-ctx32k-seqs256", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 4.9, "T2": 8.7}, "claims": ["K2-secondary", "request-table"], "try": "T-g2 111879"},
+    {"id": "llama70-awq__L1__h86", "model": "llama-3.1-70b-awq", "target": "h86-pro6000", "gpus": 1, "setup": "ctx32k", "tasks": ["T1", "T2"], "startup_min": 4.1, "est_gen_min": {"T1": 1.5, "T2": 7.4}, "repeats_by_task": {"T2": 3}, "claims": ["K2-gpus", "request-table"], "try": "T-k 111895"},
+    {"id": "llama70-awq__L2__h86", "model": "llama-3.1-70b-awq", "target": "h86-pro6000", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 1.7, "T2": 5.1}, "repeats_by_task": {"T2": 3}, "claims": ["K2", "K2-70b", "request-table"], "try": "K2 2-GPU 112106"},
+    {"id": "llama70-16__L2__h86", "model": "llama-3.1-70b", "target": "h86-pro6000", "gpus": 2, "setup": "tp2-ctx32k", "tasks": ["T1", "T2"], "startup_min": 1.5, "est_gen_min": {"T1": 2.4, "T2": 12.7}, "repeats_by_task": {"T2": 3}, "claims": ["K2", "K2-70b", "K2-gpus", "request-table"], "try": "T-f 111563"}
+  ],
+  "factor_cells": [
+    {"id": "K5__3cpu", "base": "bielik-awq__G__glasser", "cores": 3, "tasks": ["T1", "T2"], "repeats": 3, "repeats_by_task": {}, "est_gen_min": {"T1": 0.7, "T2": 3.2}, "claims": ["K5"]},
+    {"id": "K5__16cpu", "base": "bielik-awq__G__glasser", "cores": 16, "tasks": ["T1", "T2"], "repeats": 3, "repeats_by_task": {}, "claims": ["K5"]},
+    {"id": "K6__off__G", "base": "bielik-awq__G__glasser", "prefix_caching": false, "tasks": ["T1", "T2"], "repeats_by_task": {"T1": 3, "T2": 3}, "est_gen_min": {"T1": 0.7, "T2": 3.2}, "claims": ["K6", "K6-T1"]},
+    {"id": "K6-BL__on__G", "base": "bielik-awq__G__glasser", "tasks": ["BL"], "startup_min": 2.1, "est_gen_min": {"BL": 1.9}, "repeats": 3, "repeats_by_task": {}, "claims": ["K6-BL-G"]},
+    {"id": "K6-BL__off__G", "base": "bielik-awq__G__glasser", "prefix_caching": false, "tasks": ["BL"], "startup_min": 1.3, "est_gen_min": {"BL": 6.1}, "repeats": 3, "repeats_by_task": {}, "claims": ["K6-BL-G"]},
+    {"id": "K6-BL__on__S8", "base": "bielik-awq__S8__titan2", "tasks": ["BL"], "startup_min": 4.9, "est_gen_min": {"BL": 7.1}, "repeats": 3, "repeats_by_task": {}, "claims": ["K6-BL-S8"]},
+    {"id": "K6-BL__off__S8", "base": "bielik-awq__S8__titan2", "prefix_caching": false, "tasks": ["BL"], "startup_min": 4.9, "est_gen_min": {"BL": 17.3}, "repeats": 3, "repeats_by_task": {}, "claims": ["K6-BL-S8"]}
+  ]
+}

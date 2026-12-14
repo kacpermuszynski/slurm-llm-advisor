@@ -1,0 +1,413 @@
+{
+  "replication_exclude_jobs": {
+    "112107": "one-job try for R2's sync mode (70B BF16, TP=2), not a repeat",
+    "112220": "one-job try for R2's peak mode (8B BF16), not a repeat",
+    "114577": "R2 repeat-5 peak, 8B BF16: cut short by a GPU failure on h86 (2 of 7 shapes)",
+    "114578": "R2 repeat-5 peak, 8B w4a16: the same"
+  },
+  "replication_repeats": {
+    "112219": 1,
+    "112225": 1,
+    "112316": 1,
+    "112317": 1,
+    "112277": 2,
+    "112278": 2,
+    "112279": 2,
+    "112280": 2,
+    "112322": 3,
+    "112323": 3,
+    "112324": 3,
+    "112325": 3,
+    "114571": 4,
+    "114572": 4,
+    "114573": 4,
+    "114574": 4,
+    "114575": 5,
+    "114576": 5,
+    "115232": 5,
+    "115233": 5
+  },
+  "comparisons": [
+    {
+      "id": "R2",
+      "claim": "R2",
+      "primary": true,
+      "kind": "r2_sync_ratio",
+      "metric": "latency_mean_s",
+      "model16": "llama-3.1-70b",
+      "gpus16": 2,
+      "model4": "llama-3.1-70b-w4a16",
+      "gpus4": 1,
+      "shape": "summarization",
+      "references": {
+        "A100": 1.3,
+        "H100": 1.07
+      },
+      "expect": "effect (>= 10%), w4a16 on 1 GPU faster per query than BF16 on 2 GPUs (latency BF16 / w4a16 > 1); size closer to Kurtic et al.'s A100 1.30x (27.3 / 21.0 s) than to their H100 1.07x (16.4 / 15.3 s), Table 5, summarization 4096/512 (Max-Q memory bandwidth nearer the A100's, no NVLink on h86); near 1.07x reported as inconclusive or no effect. Reported with it: GPU-seconds per query (2 x BF16 / 1 x w4a16) next to their CR 2.67x (A100) and 2.11x (H100), and the six other shapes"
+    },
+    {
+      "id": "R2-8b",
+      "claim": "R2",
+      "primary": false,
+      "kind": "r2_peak_band",
+      "metric": "peak_qps",
+      "model16": "llama-3.1-8b",
+      "model4": "llama-3.1-8b-w4a16",
+      "gpus": 1,
+      "shapes": [
+        "code_completion",
+        "docstring_generation",
+        "code_fixing",
+        "rag",
+        "instruction_following",
+        "multi_turn_chat",
+        "summarization"
+      ],
+      "reference": 1.08,
+      "band": 0.1,
+      "expect": "8B peak QPS w4a16 / BF16 within +-10% of Kurtic et al.'s 1.08x (Table 6, 1x A6000); per repeat the mean over the seven shapes of the per-shape ratio, because Table 6's 'Speedup' 1.08 matches the mean of its seven per-shape QPS ratios (the paper does not define the column; from its rounded QPS the mean is 1.07). Verdict: 'matches reference' if the interval lies within 1.08 x (1 +- 0.10), 'differs from reference' if entirely outside, else inconclusive; not in the Holm family (it tests closeness to a reference, not a difference from 1)"
+    },
+    {
+      "id": "K1",
+      "claim": "K1",
+      "primary": true,
+      "kind": "ratio_of_ratios",
+      "metric": "generation_s",
+      "fixed": {
+        "model": "bielik-11b-v3-awq"
+      },
+      "slow": {
+        "target": "flip-2080ti",
+        "tp": 1
+      },
+      "fast": {
+        "target": "glasser-4090",
+        "tp": 1
+      },
+      "long_task": "T2",
+      "short_task": "T1",
+      "expect": "G-1's speed-up over S11-1 (single GPUs, the setup closest to Mélange) larger for T2 than for T1 (ratio >= 1.10); anchor (reported, not a verdict): running requests T1 -> T2 per GPU next to Mélange's 9x (A10G) vs 6x (A100)"
+    },
+    {
+      "id": "K1-nodes",
+      "claim": "K1",
+      "primary": false,
+      "kind": "ratio_of_ratios",
+      "metric": "generation_s",
+      "fixed": {
+        "model": "bielik-11b-v3-awq",
+        "prefix_caching": true
+      },
+      "slow": {
+        "target": "titan2-2080s",
+        "tp": 2,
+        "cores": 8
+      },
+      "fast": {
+        "target": "glasser-4090",
+        "tp": 2,
+        "cores": 16
+      },
+      "long_task": "T2",
+      "short_task": "T1",
+      "expect": "whole nodes: G's speed-up over S8 larger for T2 than for T1 (ratio >= 1.10)"
+    },
+    {
+      "id": "K2",
+      "claim": "K2",
+      "primary": true,
+      "kind": "gain_ratio",
+      "metric": "makespan_s",
+      "numerator": {
+        "fixed": {
+          "task": "T2",
+          "target": "h86-pro6000",
+          "tp": 2
+        },
+        "treat": {
+          "model": "llama-3.1-70b"
+        },
+        "base": {
+          "model": "llama-3.1-70b-awq"
+        }
+      },
+      "denominator": {
+        "fixed": {
+          "task": "T2",
+          "target": "h86-pro6000",
+          "tp": 1
+        },
+        "treat": {
+          "model": "bielik-11b-v3"
+        },
+        "base": {
+          "model": "bielik-11b-v3-awq"
+        }
+      },
+      "expect": "the 70B's 4-bit gain (16-bit / 4-bit makespan, both on 2 h86 GPUs) over Bielik-11B's (both on 1 h86 GPU) >= 1.10; anchor (reported): R2's 70B and 8B ratios (Kurtic et al. 1.55-1.92x and 1.08x) and Kadvani et al.'s 1.02x at batch 256 for 9-20B"
+    },
+    {
+      "id": "K2-70b",
+      "claim": "K2",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "target": "h86-pro6000",
+        "tp": 2
+      },
+      "treat": {
+        "model": "llama-3.1-70b"
+      },
+      "base": {
+        "model": "llama-3.1-70b-awq"
+      },
+      "expect": "70B 16-bit / 4-bit makespan on the same 2 h86 GPUs > 1 (4-bit faster), effect >= 10%"
+    },
+    {
+      "id": "K2-gpus",
+      "claim": "K2",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "target": "h86-pro6000"
+      },
+      "treat": {
+        "model": "llama-3.1-70b",
+        "tp": 2
+      },
+      "base": {
+        "model": "llama-3.1-70b-awq",
+        "tp": 1
+      },
+      "expect": "plain ratio, anchored on Kurtic et al. Table 5 (2 vs 1 GPU, synchronous there) and R2: the user's choice, 70B 16-bit on 2 h86 GPUs / 4-bit on 1 (precision and GPU count together), makespan; per GPU-hour = 2 x this ratio (GPU counts fixed per side), stated next to it"
+    },
+    {
+      "id": "K2-q9",
+      "claim": "K2",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "target": "h86-pro6000",
+        "tp": 1
+      },
+      "treat": {
+        "model": "qwen3.5-9b"
+      },
+      "base": {
+        "model": "qwen3.5-9b-awq-cyankiwi"
+      },
+      "expect": "secondary (Holm): Qwen3.5-9B 16-bit / AWQ makespan on 1 h86 GPU (L1); K2's 9-11B gains, reported next to Kadvani et al.'s 1.02x at batch 256 (9-20B, H100)"
+    },
+    {
+      "id": "K2-q27",
+      "claim": "K2",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "target": "h86-pro6000",
+        "tp": 1
+      },
+      "treat": {
+        "model": "qwen3.5-27b"
+      },
+      "base": {
+        "model": "qwen3.5-27b-gptq"
+      },
+      "expect": "secondary (Holm): Qwen3.5-27B 16-bit / GPTQ makespan on 1 h86 GPU (L1)"
+    },
+    {
+      "id": "K3",
+      "claim": "K3",
+      "primary": true,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "model": "qwen3.5-27b-gptq"
+      },
+      "treat": {
+        "target": "glasser-4090",
+        "tp": 2
+      },
+      "base": {
+        "target": "h86-pro6000",
+        "tp": 1
+      },
+      "expect": "glasser / h86 >= 1.10 (one h86 GPU faster)"
+    },
+    {
+      "id": "K3-bielik16",
+      "claim": "K3",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "model": "bielik-11b-v3"
+      },
+      "treat": {
+        "target": "glasser-4090",
+        "tp": 2
+      },
+      "base": {
+        "target": "h86-pro6000",
+        "tp": 1
+      },
+      "expect": "secondary (Holm): glasser / h86 >= 1.10"
+    },
+    {
+      "id": "K5",
+      "claim": "K5",
+      "primary": true,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T2",
+        "model": "bielik-11b-v3-awq",
+        "target": "glasser-4090",
+        "tp": 2,
+        "prefix_caching": true
+      },
+      "treat": {
+        "cores": 3
+      },
+      "base": {
+        "cores": 16
+      },
+      "expect": "no effect (CI within +-5%); at risk from Chung et al.'s 4-8 cores-per-GPU advice; anchor: Chung et al.'s no effect at 1.7k/7.1k (4 GPUs there, reported, not tested)"
+    },
+    {
+      "id": "K5-T1",
+      "claim": "K5",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "makespan_s",
+      "fixed": {
+        "task": "T1",
+        "model": "bielik-11b-v3-awq",
+        "target": "glasser-4090",
+        "tp": 2,
+        "prefix_caching": true
+      },
+      "treat": {
+        "cores": 3
+      },
+      "base": {
+        "cores": 16
+      },
+      "expect": "T1 as a secondary: no effect (CI within +-5%), Holm-adjusted"
+    },
+    {
+      "id": "K6",
+      "claim": "K6",
+      "primary": true,
+      "kind": "ratio",
+      "metric": "generation_s",
+      "fixed": {
+        "task": "T2",
+        "model": "bielik-11b-v3-awq",
+        "target": "glasser-4090",
+        "tp": 2,
+        "cores": 16
+      },
+      "treat": {
+        "prefix_caching": false
+      },
+      "base": {
+        "prefix_caching": true
+      },
+      "expect": "no effect (+-5%) for T2 (only the instruction is shared)"
+    },
+    {
+      "id": "K6-T1",
+      "claim": "K6",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "generation_s",
+      "fixed": {
+        "task": "T1",
+        "model": "bielik-11b-v3-awq",
+        "target": "glasser-4090",
+        "tp": 2,
+        "cores": 16
+      },
+      "treat": {
+        "prefix_caching": false
+      },
+      "base": {
+        "prefix_caching": true
+      },
+      "expect": "no effect (+-5%)"
+    },
+    {
+      "id": "K6-BL-G",
+      "claim": "K6",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "generation_s",
+      "fixed": {
+        "task": "BL",
+        "model": "bielik-11b-v3-awq",
+        "target": "glasser-4090",
+        "tp": 2,
+        "cores": 16
+      },
+      "treat": {
+        "prefix_caching": false
+      },
+      "base": {
+        "prefix_caching": true
+      },
+      "expect": "anchor: BatchLLM-shaped synthetic workload (2000/200/100, share degree 8; shared_prefix_workload.py), off / on > 1 (caching helps); reported next to BatchLLM's stock-vLLM 1.14-1.22x (Table 1, A100/MI200, industry workload)"
+    },
+    {
+      "id": "K6-BL-S8",
+      "claim": "K6",
+      "primary": false,
+      "kind": "ratio",
+      "metric": "generation_s",
+      "fixed": {
+        "task": "BL",
+        "model": "bielik-11b-v3-awq",
+        "target": "titan2-2080s",
+        "tp": 2,
+        "cores": 8
+      },
+      "treat": {
+        "prefix_caching": false
+      },
+      "base": {
+        "prefix_caching": true
+      },
+      "expect": "the same on the small KV cache (2x 8 GB); gain smaller than on glasser (earlier eviction)"
+    },
+    {
+      "id": "K7",
+      "claim": "K7",
+      "primary": true,
+      "kind": "power_groups",
+      "metric": "makespan_s",
+      "fixed": {
+        "target": "h32-pro6000"
+      },
+      "normalise_by": [
+        "model",
+        "tp",
+        "task",
+        "cores",
+        "prefix_caching"
+      ],
+      "capped_min": 0.5,
+      "uncapped_max": 0.1,
+      "expect": "no comparison: capped cells >= 10% slower, each cell's makespan over its condition's median; observational, may end as no data; mechanism check reported: SM clock capped vs uncapped"
+    }
+  ]
+}

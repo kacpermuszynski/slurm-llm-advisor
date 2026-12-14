@@ -1,0 +1,214 @@
+{
+  "default": [],
+  "text-only": [
+    "--language-model-only"
+  ],
+  "skip-mm-profiling": [
+    "--skip-mm-profiling"
+  ],
+  "mm-limit-0": [
+    "--limit-mm-per-prompt",
+    "{\"image\":0,\"video\":0}"
+  ],
+  "eager": [
+    "--enforce-eager"
+  ],
+  "text-only-eager": [
+    "--language-model-only",
+    "--enforce-eager"
+  ],
+  "tp2": [
+    "--tensor-parallel-size",
+    "2"
+  ],
+  "text-only-tp2": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2"
+  ],
+  "text-only-fi-arch": {
+    "args": [
+      "--language-model-only"
+    ],
+    "env": {
+      "FLASHINFER_CUDA_ARCH_LIST": "12.0"
+    }
+  },
+  "text-only-no-fi-sampler": {
+    "args": [
+      "--language-model-only"
+    ],
+    "env": {
+      "VLLM_USE_FLASHINFER_SAMPLER": "0"
+    }
+  },
+  "text-only-seqs256": [
+    "--language-model-only",
+    "--max-num-seqs",
+    "256"
+  ],
+  "text-only-tp2-nocap": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-num-seqs",
+    "256"
+  ],
+  "text-only-tp2-seqs32": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-num-seqs",
+    "32"
+  ],
+  "text-only-tp2-seqs64": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-num-seqs",
+    "64"
+  ],
+  "tp4": [
+    "--tensor-parallel-size",
+    "4"
+  ],
+  "tp4-ctx128k": [
+    "--tensor-parallel-size",
+    "4",
+    "--max-model-len",
+    "131072"
+  ],
+  "ctx16k": [
+    "--max-model-len",
+    "16384"
+  ],
+  "ctx16k-mem095": [
+    "--max-model-len",
+    "16384",
+    "--gpu-memory-utilization",
+    "0.95"
+  ],
+  "ctx32k": [
+    "--max-model-len",
+    "32768"
+  ],
+  "ctx32k-mem095": [
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.95"
+  ],
+  "ctx32k-fp16": [
+    "--max-model-len",
+    "32768",
+    "--dtype",
+    "float16"
+  ],
+  "text-only-ctx32k-seqs64-fp16": [
+    "--language-model-only",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "64",
+    "--dtype",
+    "float16"
+  ],
+  "text-only-ctx32k-seqs256-fp16": [
+    "--language-model-only",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "256",
+    "--dtype",
+    "float16"
+  ],
+  "tp2-ctx32k-fp16": [
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768",
+    "--dtype",
+    "float16"
+  ],
+  "ctx2816": [
+    "--max-model-len",
+    "2816"
+  ],
+  "tp2-ctx32k": [
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768"
+  ],
+  "text-only-ctx32k": [
+    "--language-model-only",
+    "--max-model-len",
+    "32768"
+  ],
+  "text-only-tp2-ctx32k": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768"
+  ],
+  "text-only-tp2-ctx32k-seqs128": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "128"
+  ],
+  "text-only-ctx32k-seqs256": [
+    "--language-model-only",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "256"
+  ],
+  "text-only-ctx32k-seqs64": [
+    "--language-model-only",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "64"
+  ],
+  "text-only-tp2-ctx32k-seqs64": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "64"
+  ],
+  "no-prefix-cache": [
+    "--no-enable-prefix-caching"
+  ],
+  "tp2-no-prefix-cache": [
+    "--tensor-parallel-size",
+    "2",
+    "--no-enable-prefix-caching"
+  ],
+  "text-only-no-prefix-cache": [
+    "--language-model-only",
+    "--no-enable-prefix-caching"
+  ],
+  "text-only-tp2-no-prefix-cache": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--no-enable-prefix-caching"
+  ],
+  "text-only-tp2-ctx32k-moe-wna16": [
+    "--language-model-only",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "32768",
+    "--quantization",
+    "moe_wna16"
+  ]
+}

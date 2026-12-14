@@ -1,0 +1,3 @@
+{
+ "user": "Translate the following Polish text into English. Keep the line structure: write exactly one English line for each Polish line, in the same order, and do not merge, split or leave out lines. Output only the translation, without any explanations.\n\n{text}"
+}

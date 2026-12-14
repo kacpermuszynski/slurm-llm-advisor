@@ -1,0 +1,272 @@
+{
+  "job_time": "00:40:00",
+  "cpus_per_task": 8,
+  "models_dir_default": "~/models/h1",
+  "baseline": {
+    "gpu_memory_utilization": 0.9,
+    "max_model_len": 4096,
+    "concurrency": 32,
+    "prompt_tokens": 512,
+    "output_tokens": 256,
+    "measure_seconds": 120
+  },
+  "models": {
+    "qwen3.5-4b": {
+      "repo": "Qwen/Qwen3.5-4B",
+      "precision": "bf16",
+      "est_weights_gb": 9.32,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "qwen3.5-4b-awq": {
+      "repo": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+      "precision": "awq-int4",
+      "est_weights_gb": 4.04,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "qwen3.5-9b": {
+      "repo": "Qwen/Qwen3.5-9B",
+      "precision": "bf16",
+      "est_weights_gb": 19.31,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "qwen3.5-9b-awq-cyankiwi": {
+      "repo": "cyankiwi/Qwen3.5-9B-AWQ-4bit",
+      "precision": "awq-int4",
+      "est_weights_gb": 9.07,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "qwen3.5-9b-awq-quanttrio": {
+      "repo": "QuantTrio/Qwen3.5-9B-AWQ",
+      "precision": "awq-int4",
+      "est_weights_gb": 12.38,
+      "verified": true,
+      "enabled": false,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "gemma-4-12b": {
+      "repo": "google/gemma-4-12B-it",
+      "precision": "bf16",
+      "est_weights_gb": 23.92,
+      "verified": true,
+      "enabled": true,
+      "known_issue_turing": "Reported not to start on Turing (SM75) in vLLM: attention kernel needs 98304 B shared memory > 65536 B.",
+      "extra_vllm_args": [
+        "--language-model-only"
+      ]
+    },
+    "gemma-4-12b-4bit": {
+      "repo": "",
+      "precision": "int4",
+      "est_weights_gb": 8.0,
+      "verified": false,
+      "enabled": false
+    },
+    "bielik-11b-v3": {
+      "repo": "speakleash/Bielik-11B-v3.0-Instruct",
+      "precision": "bf16",
+      "est_weights_gb": 22.34,
+      "verified": true,
+      "enabled": true
+    },
+    "bielik-11b-v3-awq": {
+      "repo": "speakleash/Bielik-11B-v3.0-Instruct-awq",
+      "precision": "awq-int4",
+      "est_weights_gb": 6.19,
+      "verified": true,
+      "enabled": true
+    },
+    "qwen3.5-27b-gptq": {
+      "repo": "Qwen/Qwen3.5-27B-GPTQ-Int4",
+      "precision": "gptq-int4",
+      "est_weights_gb": 30.23,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ],
+      "version": 2
+    },
+    "qwen3.5-27b": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "precision": "bf16",
+      "est_weights_gb": 55.56,
+      "verified": true,
+      "enabled": true,
+      "extra_vllm_args": [
+        "--language-model-only"
+      ],
+      "version": 2
+    },
+    "llama-3.1-70b": {
+      "repo": "meta-llama/Llama-3.1-70B-Instruct",
+      "local_path": "$PUBLIC_STORAGE/llm/Llama-3.1-70B-Instruct",
+      "precision": "bf16",
+      "est_weights_gb": 141.11,
+      "verified": true,
+      "enabled": true,
+      "version": 2
+    },
+    "llama-3.1-70b-w4a16": {
+      "repo": "RedHatAI/Meta-Llama-3.1-70B-Instruct-quantized.w4a16",
+      "precision": "gptq-int4",
+      "est_weights_gb": 38.43,
+      "verified": true,
+      "enabled": true,
+      "version": 2
+    },
+    "llama-3.1-70b-awq": {
+      "repo": "hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4",
+      "revision": "2123003760781134cfc31124aa6560a45b491fdf",
+      "precision": "awq-int4",
+      "est_weights_gb": 39.8,
+      "verified": false,
+      "enabled": true,
+      "version": 2
+    },
+    "llama-3.1-8b": {
+      "repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "local_path": "$PUBLIC_STORAGE/llm/Llama-3.1-8B-Instruct",
+      "precision": "bf16",
+      "est_weights_gb": 16.06,
+      "verified": true,
+      "enabled": true,
+      "version": 2
+    },
+    "llama-3.1-8b-w4a16": {
+      "repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16",
+      "precision": "gptq-int4",
+      "est_weights_gb": 5.59,
+      "verified": true,
+      "enabled": true,
+      "version": 2
+    }
+  },
+  "targets": {
+    "falcon2-2070s": {
+      "partition": "gpu-s",
+      "nodelist": "falcon2",
+      "gres": "gpu:rtx_2070_super:1",
+      "vram_gb": 8.0,
+      "compute_cap": 7.5,
+      "mem": "32G",
+      "extra_vllm_args": [
+        "--max-num-seqs",
+        "8"
+      ]
+    },
+    "titan3-2070s": {
+      "partition": "gpu-s",
+      "nodelist": "titan3",
+      "gres": "gpu:rtx_2070_super:1",
+      "vram_gb": 8.0,
+      "compute_cap": 7.5,
+      "mem": "32G",
+      "extra_vllm_args": [
+        "--max-num-seqs",
+        "8"
+      ]
+    },
+    "titan2-2080s": {
+      "partition": "gpu-s",
+      "nodelist": "titan2",
+      "gres": "gpu:rtx_2080_super:1",
+      "vram_gb": 8.0,
+      "compute_cap": 7.5,
+      "mem": "32G",
+      "extra_vllm_args": [
+        "--max-num-seqs",
+        "8"
+      ]
+    },
+    "flip-2080ti": {
+      "partition": "gpu-s",
+      "nodelist": "flip",
+      "gres": "gpu:rtx_2080_ti:1",
+      "vram_gb": 11.0,
+      "compute_cap": 7.5,
+      "mem": "32G"
+    },
+    "glasser-4090": {
+      "partition": "gpu-m",
+      "nodelist": "glasser",
+      "gres": "gpu:geforce_rtx_4090:1",
+      "vram_gb": 24.0,
+      "compute_cap": 8.9,
+      "mem": "48G"
+    },
+    "h32-pro6000": {
+      "partition": "gpu-m",
+      "nodelist": "h32",
+      "gres": "gpu:rtx_pro_6000_blackwell_max_1g:1",
+      "vram_gb": 23.6,
+      "compute_cap": 12.0,
+      "mem": "96G"
+    },
+    "h86-pro6000": {
+      "partition": "gpu-l",
+      "nodelist": "h86",
+      "gres": "gpu:rtx_pro_6000_blackwell:1",
+      "vram_gb": 95.6,
+      "compute_cap": 12.0,
+      "mem": "96G",
+      "enabled": true,
+      "only_models": [
+        "bielik-11b-v3",
+        "bielik-11b-v3-awq",
+        "gemma-4-12b"
+      ],
+      "gpus_per_node": 7,
+      "mem_per_gpu": 96,
+      "only_models_v2": [
+        "bielik-11b-v3",
+        "bielik-11b-v3-awq",
+        "gemma-4-12b",
+        "llama-3.1-70b",
+        "llama-3.1-70b-awq",
+        "llama-3.1-70b-w4a16",
+        "llama-3.1-8b",
+        "llama-3.1-8b-w4a16",
+        "qwen3.5-27b",
+        "qwen3.5-27b-gptq",
+        "qwen3.5-9b",
+        "qwen3.5-9b-awq-cyankiwi"
+      ]
+    },
+    "h34-pro6000": {
+      "partition": "gpu-l",
+      "nodelist": "h34",
+      "gres": "gpu:rtx_pro_6000_blackwell:1",
+      "vram_gb": 95.6,
+      "compute_cap": 12.0,
+      "mem": "96G",
+      "enabled": true,
+      "gpus_per_node": 4,
+      "mem_per_gpu": 96,
+      "only_models_v2": [
+        "llama-3.1-70b-awq",
+        "bielik-11b-v3",
+        "bielik-11b-v3-awq",
+        "qwen3.5-9b",
+        "qwen3.5-9b-awq-cyankiwi"
+      ]
+    }
+  }
+}

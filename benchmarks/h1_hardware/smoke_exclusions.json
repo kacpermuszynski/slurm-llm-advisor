@@ -1,0 +1,25 @@
+{
+  "jobs": {
+    "97893": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97894": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97896": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97897": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97898": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97899": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97900": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97902": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97903": "stale compile cache: text-only mode reused a graph compiled for multimodal mode (vLLM 0.27.1 cache key bug)",
+    "97945": "CUDA 13.2 module not loaded (job submitted from a non-login shell); FlashInfer rejected the Blackwell GPU",
+    "97966": "CUDA 13.2 module not loaded (job submitted from a non-login shell); FlashInfer rejected the Blackwell GPU",
+    "97972": "CUDA 13.2 module not loaded (job submitted from a non-login shell); FlashInfer rejected the Blackwell GPU",
+    "97975": "CUDA 13.2 module not loaded (job submitted from a non-login shell); FlashInfer rejected the Blackwell GPU",
+    "97895": "cancelled by us before it ran (same broken setup as 97893-97903); no result.json"
+  },
+  "note_ranges": [
+    [
+      97938,
+      97979,
+      "ran without the CUDA 13.2 module (system nvcc 12.0, job submitted from a non-login shell); no measurable effect on Turing/Ada (97938 reproduced 97870)"
+    ]
+  ]
+}
